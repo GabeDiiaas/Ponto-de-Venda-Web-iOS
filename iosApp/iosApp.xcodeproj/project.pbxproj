@@ -42,7 +42,7 @@
 			outputPaths = ();
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "set -eu\nif [ \"${OVERRIDE_KOTLIN_BUILD_IDE_SUPPORTED:-NO}\" = YES ]; then exit 0; fi\ncd \"$SRCROOT/..\"\nsh ./gradlew :shared:embedAndSignAppleFrameworkForXcode\n";
+			shellScript = "set -eu\nif [ \"${OVERRIDE_KOTLIN_BUILD_IDE_SUPPORTED:-NO}\" = YES ]; then exit 0; fi\ncd \"$SRCROOT/..\"\n# KSP2 does not resolve the Kotlin/Native stdlib on a clean runner with this toolchain.\nsh ./gradlew :shared:embedAndSignAppleFrameworkForXcode -Pksp.useKSP2=false\n";
 		};
 		A50000000000000000000001 /* iosApp */ = {
 			isa = PBXNativeTarget;
