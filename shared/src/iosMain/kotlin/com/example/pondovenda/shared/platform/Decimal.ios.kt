@@ -6,7 +6,7 @@ import platform.Foundation.NSDecimalNumberHandler
 import platform.Foundation.NSLocale
 import platform.Foundation.NSNumberFormatter
 import platform.Foundation.NSNumberFormatterCurrencyStyle
-import platform.Foundation.NSRoundBankers
+import platform.Foundation.NSRoundingMode.NSRoundBankers
 
 actual open class Decimal private constructor(internal val number: NSDecimalNumber) : Comparable<Decimal> {
     actual constructor(value: String) : this(NSDecimalNumber(string = value)) {

@@ -2,7 +2,7 @@ package com.example.pondovenda.shared.platform
 
 import platform.Foundation.NSDecimalNumber
 import platform.Foundation.NSDecimalNumberHandler
-import platform.Foundation.NSRoundBankers
+import platform.Foundation.NSRoundingMode.NSRoundBankers
 
 actual fun roundToCents(value: Double): Long {
     require(value.isFinite())

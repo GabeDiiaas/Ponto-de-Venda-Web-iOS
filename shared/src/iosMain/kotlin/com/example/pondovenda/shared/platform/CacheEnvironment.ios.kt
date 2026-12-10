@@ -2,7 +2,8 @@ package com.example.pondovenda.shared.platform
 
 import com.example.pondovenda.AppDatabase.DatabasePontoVenda
 import com.example.pondovenda.AppDatabase.openLocalDatabase
-import platform.Foundation.NSDate
+import kotlinx.datetime.Instant
+import kotlinx.datetime.toNSDate
 import platform.Foundation.NSDateFormatter
 import platform.Foundation.NSLocale
 import platform.Foundation.NSNumber
@@ -25,7 +26,7 @@ actual fun CacheEnvironment.readCacheLocation(): String? =
 
 actual fun formatCacheTimestamp(epochMillis: Long): String = NSDateFormatter().apply {
     dateFormat = "dd/MM/yyyy HH:mm"
-}.stringFromDate(NSDate(timeIntervalSince1970 = epochMillis / 1000.0))
+}.stringFromDate(Instant.fromEpochMilliseconds(epochMillis).toNSDate())
 
 actual fun formatCacheCurrency(value: Double): String = NSNumberFormatter().apply {
     locale = NSLocale(localeIdentifier = "pt_BR")
