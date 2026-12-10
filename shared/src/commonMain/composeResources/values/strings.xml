@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">Ponto de Venda</string>
+    <string name="login_title">Acesso ao sistema</string>
+    <string name="account_label">Conta</string>
+    <string name="user_label">Usuário</string>
+    <string name="password_label">Senha</string>
+    <string name="enter_action">Entrar</string>
+</resources>

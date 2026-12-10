@@ -1,0 +1,57 @@
+name: iOS build
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build-ios:
+    runs-on: macos-15
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - sdk: iphonesimulator
+            destination: generic/platform=iOS Simulator
+            target: iosSimulatorArm64
+            artifact: PontoVenda-iOS-simulator
+          - sdk: iphoneos
+            destination: generic/platform=iOS
+            target: iosArm64
+            artifact: PontoVenda-iOS-device-unsigned
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+      - name: Select Xcode
+        run: sudo xcode-select -s /Applications/Xcode_16.3.app/Contents/Developer
+      - name: Build iOS application
+        run: |
+          xcodebuild \
+            -project iosApp/iosApp.xcodeproj \
+            -scheme iosApp \
+            -configuration Debug \
+            -sdk '${{ matrix.sdk }}' \
+            -destination '${{ matrix.destination }}' \
+            ARCHS=arm64 \
+            CODE_SIGNING_ALLOWED=NO \
+            clean build \
+            -derivedDataPath build/ios-derived
+      - name: Package artifacts
+        run: |
+          mkdir -p build/ios-artifacts
+          cp -R 'build/ios-derived/Build/Products/Debug-${{ matrix.sdk }}/iosApp.app' build/ios-artifacts/
+          cp -R 'shared/build/bin/${{ matrix.target }}/debugFramework/PontoVendaShared.framework' build/ios-artifacts/
+          ditto -c -k --sequesterRsrc --keepParent build/ios-artifacts 'build/${{ matrix.artifact }}.zip'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}
+          path: build/${{ matrix.artifact }}.zip
+          if-no-files-found: error
+          retention-days: 14

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Cache interno -->
+    <cache-path
+        android:name="cache"
+        android:path="." />
+
+    <!-- Cache externo -->
+    <external-cache-path
+        android:name="external_cache"
+        android:path="." />
+
+    <!-- Arquivos internos (ex: getFilesDir()) -->
+    <files-path
+        android:name="files"
+        android:path="." />
+
+    <!-- Pasta específica para PDFs (ex: getFilesDir()/pdfs) -->
+    <files-path
+        android:name="pdfs"
+        android:path="pdfs/" />
+
+    <!-- Downloads (opcional) -->
+    <external-path
+        android:name="downloads"
+        android:path="Download/" />
+
+</paths>
